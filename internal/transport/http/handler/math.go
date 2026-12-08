@@ -1,8 +1,12 @@
 package handler
 
 import (
+	"encoding/json"
 	"log/slog"
 	"net/http"
+	"strconv"
+
+	"github.com/fibonanci-api/pkg/math"
 )
 
 type MathHandler struct {
@@ -23,7 +27,35 @@ func NewMathHandler(logger *slog.Logger) *MathHandler {
 // @Failure      500  {object} map[string]interface{}
 // @Router       /fibonanci [get]
 func (h MathHandler) HandleFibonanci(w http.ResponseWriter, r *http.Request) {
+
+	number := r.PathValue("number")
+	numberInt, err := strconv.Atoi(number)
+	if err != nil {
+		h.log.Error("Invalid number provided.", slog.String("number", number))
+		w.WriteHeader(http.StatusBadRequest)
+		w.Write([]byte(`{"error": "Invalid number"}`))
+		return
+	}
+
+	if numberInt > 1000000 {
+		h.log.Error("Number is too large, acceptable range 1-1000000.", slog.Int64("number", int64(numberInt)))
+		w.WriteHeader(http.StatusBadRequest)
+		w.Write([]byte(`{"error": "Number is too large"}`))
+		return
+	}
+
+	result := math.CalculateFibonanciWithNumberOfNth(numberInt)
+	response := map[string][]int{
+		"result": result,
+	}
+
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
-	w.Write([]byte(`{"message": "OK"}`))
+
+	if err := json.NewEncoder(w).Encode(response); err != nil {
+		h.log.Error("Error encoding response.", slog.String("number", number))
+		w.WriteHeader(http.StatusInternalServerError)
+		w.Write([]byte(`{"error": "Internal Server Error"}`))
+		return
+	}
 }
