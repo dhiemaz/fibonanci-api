@@ -11,5 +11,5 @@ func RegisterRoutes(mux *http.ServeMux, logger *slog.Logger) {
 	mathHandler := NewMathHandler(logger)
 
 	mux.HandleFunc("GET /health", healthHandler.Health)
-	mux.HandleFunc("GET /fibonanci/{number}", mathHandler.HandleFibonanci)
+	mux.HandleFunc("GET /fibonacci/{number}", mathHandler.HandleFibonanci)
 }

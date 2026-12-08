@@ -1,6 +1,6 @@
 package math
 
-func CalculateFibonanci(n int) []int {
+func CalculateFibonanciWithNumberOfNth(n int) []int {
 	if n <= 0 {
 		return []int{}
 	}
