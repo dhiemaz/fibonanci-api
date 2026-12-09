@@ -51,6 +51,8 @@ fibonacci-api/
 │               ├── health.go
 │               ├── math_test.go
 │               └── health_test.go
+├── .dockerignore
+├── Dockerfile
 ├── Makefile
 ├── go.mod
 ├── go.sum
@@ -147,7 +149,59 @@ To remove the generated executable and coverage file:
 make clean
 ```
 
-## 6. Response Samples
+## 6. Docker Support
+
+The application supports Docker using a multi-stage build to produce a minimal runtime image.
+
+### Prerequisites
+
+- Docker Engine or Docker Desktop.
+
+### Build Docker Image
+
+```bash
+make docker-build
+```
+
+Alternatively:
+
+```bash
+docker build -t fibonacci-api:latest .
+```
+
+### Run Docker Container
+
+```bash
+make docker-run
+```
+
+Alternatively:
+
+```bash
+docker run --rm \
+  --name fibonacci-api \
+  -p 8080:8080 \
+  fibonacci-api:latest
+```
+
+### Access the Application
+
+Once the container is running:
+
+| Resource | URL |
+|---|---|
+| Health Check | http://localhost:8080/health |
+| Fibonacci API | http://localhost:8080/fibonacci/5 |
+| Swagger UI | http://localhost:8080/docs/ |
+| OpenAPI Specification | http://localhost:8080/openapi.yaml |
+
+### Stop the Container
+
+Press `Ctrl + C` in the terminal running the container.
+
+The Docker image uses a multi-stage build, separating compilation from runtime. The final image contains only the compiled application and the OpenAPI specification required by Swagger UI.
+
+## 7. Response Samples
 
 ### Health Check
 
@@ -197,7 +251,7 @@ GET /fibonacci/1000001
 }
 ```
 
-## 7. Swagger Documentation
+## 8. Swagger Documentation
 
 The project provides interactive API documentation using Swagger UI, powered by `github.com/swaggest/swgui/v5emb`.
 
