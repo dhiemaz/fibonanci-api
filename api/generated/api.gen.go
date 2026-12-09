@@ -14,19 +14,22 @@ import (
 
 // Defines values for ErrorResponseError.
 const (
-	InvalidNumberParameter                  ErrorResponseError = "Invalid number parameter."
-	NumberIsTooLargeAcceptableRange11000000 ErrorResponseError = "Number is too large, acceptable range 1-1000000."
-	NumberMustBeGreaterThanOrEqualTo1       ErrorResponseError = "Number must be greater than or equal to 1."
+	InternalServerError                     ErrorResponseError = "Internal server error"
+	InvalidNumberShouldBeAPositiveInteger   ErrorResponseError = "Invalid number, should be a positive integer"
+	InvalidNumberShouldNotNegativeNumber    ErrorResponseError = "Invalid number, should not negative number"
+	NumberIsTooLargeAcceptableRange11000000 ErrorResponseError = "Number is too large, acceptable range 1-1000000"
 )
 
 // Valid indicates whether the value is a known member of the ErrorResponseError enum.
 func (e ErrorResponseError) Valid() bool {
 	switch e {
-	case InvalidNumberParameter:
+	case InternalServerError:
+		return true
+	case InvalidNumberShouldBeAPositiveInteger:
+		return true
+	case InvalidNumberShouldNotNegativeNumber:
 		return true
 	case NumberIsTooLargeAcceptableRange11000000:
-		return true
-	case NumberMustBeGreaterThanOrEqualTo1:
 		return true
 	default:
 		return false
