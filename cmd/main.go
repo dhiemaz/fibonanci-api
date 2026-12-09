@@ -9,6 +9,7 @@ import (
 	"github.com/fibonanci-api/internal/config"
 	"github.com/fibonanci-api/internal/server"
 	"github.com/fibonanci-api/internal/transport/http/handler"
+	"github.com/fibonanci-api/internal/transport/http/middleware"
 )
 
 func main() {
@@ -25,7 +26,8 @@ func main() {
 
 	mux := http.NewServeMux()
 	handler.RegisterRoutes(mux, cfg.Logger)
-	srv := server.New(cfg.Server.SetAddress(), mux, cfg.Logger)
+	httpHandler := middleware.LogginMiddleware(cfg.Logger)(mux)
+	srv := server.New(cfg.Server.SetAddress(), httpHandler, cfg.Logger)
 
 	if err := srv.Start(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 		cfg.Logger.Error("Server failed to start", "error", err)

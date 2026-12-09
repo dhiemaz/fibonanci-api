@@ -7,43 +7,47 @@ IMAGE_TAG ?= latest
 
 # Build executable
 build:
-	go build -o $(APP_NAME) $(CMD_PATH)
+	@echo "Building application $(APP_NAME)..."
+	@go build -o $(APP_NAME) $(CMD_PATH)
 
 # Run application
 run:
-	go run $(CMD_PATH)
+	@echo "Starting $(APP_NAME)..."
+	@go run $(CMD_PATH)
 
 # Execute tests
 test:
-	go test -v ./...
+	@echo "Run test $(APP_NAME)..."
+	@go test -v ./...
 
 # Generate test coverage
 coverage:
-	go test -coverprofile=coverage.out ./...
-	go tool cover -func=coverage.out
+	@echo "Run test with coverage $(APP_NAME)..."
+	@go test -coverprofile=coverage.out ./...
+	@go tool cover -func=coverage.out
 
 # Generate Go code from OpenAPI specification
 generate:
-	oapi-codegen -config api/oapi-codegen.yaml api/openapi.yaml
+	@echo "Generating openapi specification..."
+	@oapi-codegen -config api/oapi-codegen.yaml api/openapi.yaml
 
 # Build Docker image
 docker-build:
-	docker build -t $(IMAGE_NAME):$(IMAGE_TAG) .
+	@echo "Building docker $(APP_NAME)..."
+	@docker build -t $(IMAGE_NAME):$(IMAGE_TAG) .
 
 # Run Docker container
 docker-run:
-	docker run --rm \
+	@echo "Running docker $(APP_NAME)..."
+	@docker run --rm \
 		--name $(APP_NAME) \
 		-p 8080:8080 \
 		$(IMAGE_NAME):$(IMAGE_TAG)
 
 # Clean generated artifacts
 clean:
-	rm -f $(APP_NAME) coverage.out
+	@echo "Cleaning all artifacts $(APP_NAME)..."
+	@rm -f $(APP_NAME) coverage.out
 
 # Build and test
 all: test build
-
-# Remove executable
-clean:
-	rm -f $(APP_NAME)
