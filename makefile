@@ -1,7 +1,9 @@
-APP_NAME=fibonacci-api
-CMD_PATH=./cmd/main.go
+APP_NAME := fibonacci-api
+CMD_PATH := ./cmd
+IMAGE_NAME ?= fibonacci-api
+IMAGE_TAG ?= latest
 
-.PHONY: build run test clean generate
+.PHONY: build run test clean generate docker-build docker-run
 
 # Build executable
 build:
@@ -15,13 +17,29 @@ run:
 test:
 	go test -v ./...
 
-# Execute tests with coverage
-
+# Generate test coverage
 coverage:
-	go test -cover ./...
+	go test -coverprofile=coverage.out ./...
+	go tool cover -func=coverage.out
 
+# Generate Go code from OpenAPI specification
 generate:
 	oapi-codegen -config api/oapi-codegen.yaml api/openapi.yaml
+
+# Build Docker image
+docker-build:
+	docker build -t $(IMAGE_NAME):$(IMAGE_TAG) .
+
+# Run Docker container
+docker-run:
+	docker run --rm \
+		--name $(APP_NAME) \
+		-p 8080:8080 \
+		$(IMAGE_NAME):$(IMAGE_TAG)
+
+# Clean generated artifacts
+clean:
+	rm -f $(APP_NAME) coverage.out
 
 # Build and test
 all: test build
