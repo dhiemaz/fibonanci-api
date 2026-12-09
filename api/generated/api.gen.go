@@ -62,7 +62,7 @@ type ServerInterface interface {
 	// (GET /fibonacci/{number})
 	GetFibonacci(w http.ResponseWriter, r *http.Request, number int)
 	// GetHealth Health check
-	// (GET /health)
+	// (GET /healthcheck)
 	GetHealth(w http.ResponseWriter, r *http.Request)
 }
 
@@ -235,7 +235,7 @@ func HandlerWithOptions(si ServerInterface, options StdHTTPServerOptions) http.H
 		ErrorHandlerFunc:   options.ErrorHandlerFunc,
 	}
 
-	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/health", wrapper.GetHealth)
+	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/healthcheck", wrapper.GetHealth)
 	m.HandleFunc(http.MethodGet+" "+options.BaseURL+"/fibonacci/{number}", wrapper.GetFibonacci)
 
 	return m

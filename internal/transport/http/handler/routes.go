@@ -12,7 +12,7 @@ func RegisterRoutes(mux *http.ServeMux, logger *slog.Logger) {
 	healthHandler := NewHealthHandler(logger)
 	mathHandler := NewMathHandler(logger)
 
-	mux.HandleFunc("GET /health", healthHandler.Health)
+	mux.HandleFunc("GET /healthcheck", healthHandler.HealthCheck)
 	mux.HandleFunc("GET /fibonacci/{number}", mathHandler.HandleFibonacci)
 
 	mux.Handle("GET /docs/", v5emb.New("Fibonacci API", "/openapi.yaml", "/docs/"))
