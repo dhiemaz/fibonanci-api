@@ -25,9 +25,9 @@ func TestCalculateFibonanci(t *testing.T) {
 	}
 
 	for _, tc := range testCases {
-		result := CalculateFibonanciWithNumberOfNth(tc.n)
+		result := CalculateFibonacciWithNumberOfNth(tc.n)
 		if !reflect.DeepEqual(result, tc.expected) {
-			t.Errorf("CalculateFibonanciWithNumberOfNth(%d) = %v, expected %v", tc.n, result, tc.expected)
+			t.Errorf("CalculateFibonacciWithNumberOfNth(%d) = %v, expected %v", tc.n, result, tc.expected)
 		}
 	}
 }

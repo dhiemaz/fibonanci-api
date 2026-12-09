@@ -10,7 +10,7 @@ type Server struct {
 	logger     *slog.Logger
 }
 
-// NewServer create new server base on Config and run the server
+// New server base on Config and run the server
 func New(address string, handler http.Handler, logger *slog.Logger) *Server {
 	return &Server{
 		httpServer: &http.Server{
@@ -21,7 +21,7 @@ func New(address string, handler http.Handler, logger *slog.Logger) *Server {
 	}
 }
 
-// Run starts the server
+// Start the server
 func (s *Server) Start() error {
 	s.logger.Info("Server is starting...", slog.String("address", s.httpServer.Addr))
 	return s.httpServer.ListenAndServe()

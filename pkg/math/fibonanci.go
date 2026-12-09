@@ -1,6 +1,7 @@
 package math
 
-func CalculateFibonanciWithNumberOfNth(n int) []int {
+// CalculateFibonacciWithNumberOfNth calculate Fibonacci with number of nth
+func CalculateFibonacciWithNumberOfNth(n int) []int {
 	if n <= 0 {
 		return []int{}
 	}
