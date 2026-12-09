@@ -45,12 +45,14 @@ fibonacci-api/
 │   │   └── server.go
 │   └── transport/
 │       └── http/
-│           └── handler/
-│               ├── routes.go
-│               ├── math.go
-│               ├── health.go
-│               ├── math_test.go
-│               └── health_test.go
+│           ├── handler/
+│           │    ├── routes.go
+│           │    ├── math.go
+│           │    ├── health.go
+│           │    ├── math_test.go
+│           │    └── health_test.go
+│           └── middleware/
+│                └── logging.go
 ├── .dockerignore
 ├── Dockerfile
 ├── Makefile
@@ -66,6 +68,7 @@ fibonacci-api/
 - `internal/config/`: Application configuration structures.
 - `internal/server/`: HTTP server initialization and lifecycle.
 - `internal/transport/http/handler/`: HTTP handlers and route registration.
+- `internal/transport/http/middleware/`: HTTP middleware for logging.
 - `Makefile`: Common development and build commands.
 
 ## 4. How to Run
