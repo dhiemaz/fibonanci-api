@@ -37,14 +37,21 @@ func (h MathHandler) HandleFibonacci(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		h.log.Error("Invalid number provided.", slog.String("number", number))
 		w.WriteHeader(http.StatusBadRequest)
-		w.Write([]byte(`{"error": "Invalid number"}`))
+		w.Write([]byte(`{"error": "Invalid number, should be a positive integer"}`))
+		return
+	}
+
+	if numberInt < 0 {
+		h.log.Error("Invalid number provided (negative number).", slog.String("number", number))
+		w.WriteHeader(http.StatusBadRequest)
+		w.Write([]byte(`{"error": "Invalid number, should not negative number"}`))
 		return
 	}
 
 	if numberInt > 1000000 {
 		h.log.Error("Number is too large, acceptable range 1-1000000.", slog.Int64("number", int64(numberInt)))
 		w.WriteHeader(http.StatusBadRequest)
-		w.Write([]byte(`{"error": "Number is too large"}`))
+		w.Write([]byte(`{"error": "Number is too large, acceptable range 0-1000000"}`))
 		return
 	}
 
@@ -57,7 +64,7 @@ func (h MathHandler) HandleFibonacci(w http.ResponseWriter, r *http.Request) {
 	if err := json.NewEncoder(w).Encode(response); err != nil {
 		h.log.Error("Error encoding response.", slog.String("number", number))
 		w.WriteHeader(http.StatusInternalServerError)
-		w.Write([]byte(`{"error": "Internal Server Error"}`))
+		w.Write([]byte(`{"error": "Internal server error"}`))
 		return
 	}
 }

@@ -10,7 +10,7 @@ import (
 // TestHealthHandler tests the health handler.
 func TestHealthHandler(t *testing.T) {
 	router := newTestRouter(t)
-	req := httptest.NewRequest("GET", "/health", nil)
+	req := httptest.NewRequest("GET", "/healthcheck", nil)
 	rec := httptest.NewRecorder()
 	router.ServeHTTP(rec, req)
 

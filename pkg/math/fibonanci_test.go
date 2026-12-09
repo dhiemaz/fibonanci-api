@@ -22,6 +22,14 @@ func TestCalculateFibonanci(t *testing.T) {
 			n:        10,
 			expected: []int{0, 1, 1, 2, 3, 5, 8, 13, 21, 34},
 		},
+		{
+			n:        0,
+			expected: []int{},
+		},
+		{
+			n:        -5,
+			expected: []int{},
+		},
 	}
 
 	for _, tc := range testCases {

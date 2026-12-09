@@ -17,6 +17,18 @@ func TestMathHandler(t *testing.T) {
 		expectedError   string
 	}{
 		{
+			name:           "invalid number provided - negative number",
+			path:           "/fibonacci/-5",
+			expectedStatus: http.StatusBadRequest,
+			expectedError:  "Invalid number, should not negative number",
+		},
+		{
+			name:            "valid fibonacci number - given number 0",
+			path:            "/fibonacci/0",
+			expectedStatus:  http.StatusOK,
+			expectedResults: []int{},
+		},
+		{
 			name:            "valid fibonacci number",
 			path:            "/fibonacci/5",
 			expectedStatus:  http.StatusOK,
@@ -29,16 +41,16 @@ func TestMathHandler(t *testing.T) {
 			expectedResults: []int{0},
 		},
 		{
-			name:           "invalid number",
+			name:           "invalid number - non-integer",
 			path:           "/fibonacci/ten",
 			expectedStatus: http.StatusBadRequest,
-			expectedError:  "Invalid number",
+			expectedError:  "Invalid number, should be a positive integer",
 		},
 		{
-			name:           "invalid number",
+			name:           "invalid number - number is too large",
 			path:           "/fibonacci/10000001",
 			expectedStatus: http.StatusBadRequest,
-			expectedError:  "Number is too large",
+			expectedError:  "Number is too large, acceptable range 0-1000000",
 		},
 	}
 

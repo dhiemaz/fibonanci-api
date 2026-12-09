@@ -26,7 +26,7 @@ func main() {
 
 	mux := http.NewServeMux()
 	handler.RegisterRoutes(mux, cfg.Logger)
-	httpHandler := middleware.LogginMiddleware(cfg.Logger)(mux)
+	httpHandler := middleware.LoggingMiddleware(cfg.Logger)(mux)
 	srv := server.New(cfg.Server.SetAddress(), httpHandler, cfg.Logger)
 
 	if err := srv.Start(); err != nil && !errors.Is(err, http.ErrServerClosed) {

@@ -46,7 +46,8 @@ paths:
           description: Number of Fibonacci elements
           schema:
             type: integer
-            minimum: 1
+            minimum: 0
+            maximum: 1000000
             example: 10
 
       responses:
@@ -66,19 +67,30 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
               examples:
                 invalidNumber:
-                  summary: Invalid number parameter
+                  summary: Invalid number parameter - should be a positive integer
                   value:
-                    error: "Invalid number parameter."
+                    error: "Invalid number, should be a positive integer"
 
                 numberTooLarge:
-                  summary: Number exceeds acceptable range
+                  summary: Invalid number parameter - number exceeds acceptable range
                   value:
-                    error: "Number is too large, acceptable range 1-1000000."
+                    error: "Number is too large, acceptable range 0-1000000."
 
-                numberTooSmall:
-                  summary: Number below acceptable range
+                negativeNumber:
+                  summary: Invalid number parameter - negative number
                   value:
-                    error: "Number must be greater than or equal to 1."
+                    error: "Invalid number, should be a positive integer."
+        "500":
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                invalidNumber:
+                  summary: Internal server error
+                  value:
+                    error: "Internal server error"
 
 components:
   schemas:
@@ -110,6 +122,7 @@ components:
           type: string
           description: Error message
           enum:
-            - "Invalid number parameter."
-            - "Number is too large, acceptable range 1-1000000."
-            - "Number must be greater than or equal to 1."
+            - "Invalid number, should be a positive integer"
+            - "Invalid number, should not negative number"
+            - "Number is too large, acceptable range 1-1000000"
+            - "Internal server error"
