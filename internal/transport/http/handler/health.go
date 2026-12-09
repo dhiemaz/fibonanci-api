@@ -5,17 +5,16 @@ import (
 	"net/http"
 )
 
-// HealthHandler
 type HealthHandler struct {
 	log *slog.Logger
 }
 
-// NewHealthHandler creates a new HealthHandler
+// NewHealthHandler creates a new HealthHandler with parameter
 func NewHealthHandler(logger *slog.Logger) *HealthHandler {
 	return &HealthHandler{log: logger}
 }
 
-// Health godoc
+// Health GoDoc
 // @Summary      health check
 // @Description  health check
 // @Tags         health
@@ -27,5 +26,9 @@ func NewHealthHandler(logger *slog.Logger) *HealthHandler {
 func (h HealthHandler) Health(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
-	w.Write([]byte(`{"message": "OK"}`))
+
+	_, err := w.Write([]byte(`{"message": "OK"}`))
+	if err != nil {
+		return
+	}
 }

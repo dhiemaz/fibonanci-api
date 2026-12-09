@@ -1,7 +1,7 @@
 APP_NAME=fibonacci-api
 CMD_PATH=./cmd/main.go
 
-.PHONY: build run test clean
+.PHONY: build run test clean generate
 
 # Build executable
 build:
@@ -19,6 +19,9 @@ test:
 
 coverage:
 	go test -cover ./...
+
+generate:
+	oapi-codegen -config api/oapi-codegen.yaml api/openapi.yaml
 
 # Build and test
 all: test build

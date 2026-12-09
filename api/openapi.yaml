@@ -1,0 +1,115 @@
+openapi: 3.0.3
+
+info:
+  title: Fibonacci API
+  description: REST API for Fibonacci sequence calculation
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:8080
+    description: Local development
+
+tags:
+  - name: Math
+    description: Mathematical operations
+
+paths:
+  /health:
+    get:
+      tags:
+        - Health
+      operationId: getHealth
+      summary: Health check
+      description: Check whether the API server is running.
+      responses:
+        "200":
+          description: Server is healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+              example:
+                message: "OK"
+
+  /fibonacci/{number}:
+    get:
+      tags:
+        - Math
+      summary: Calculate Fibonacci sequence
+      description: Returns the Fibonacci sequence up to the specified number.
+      operationId: getFibonacci
+
+      parameters:
+        - name: number
+          in: path
+          required: true
+          description: Number of Fibonacci elements
+          schema:
+            type: integer
+            minimum: 1
+            example: 10
+
+      responses:
+        "200":
+          description: Fibonacci sequence calculated successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FibonacciResponse"
+              example:
+                result: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+        "400":
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+              examples:
+                invalidNumber:
+                  summary: Invalid number parameter
+                  value:
+                    error: "Invalid number parameter."
+
+                numberTooLarge:
+                  summary: Number exceeds acceptable range
+                  value:
+                    error: "Number is too large, acceptable range 1-1000000."
+
+                numberTooSmall:
+                  summary: Number below acceptable range
+                  value:
+                    error: "Number must be greater than or equal to 1."
+
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      required:
+        - message
+      properties:
+        status:
+          type: string
+          description: Health check response message
+          example: "OK"
+
+    FibonacciResponse:
+      type: object
+      properties:
+        result:
+          type: array
+          items:
+            type: integer
+          example: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
+          description: Error message
+          enum:
+            - "Invalid number parameter."
+            - "Number is too large, acceptable range 1-1000000."
+            - "Number must be greater than or equal to 1."
