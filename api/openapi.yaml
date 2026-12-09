@@ -14,7 +14,7 @@ tags:
     description: Mathematical operations
 
 paths:
-  /health:
+  /healthcheck:
     get:
       tags:
         - Health
