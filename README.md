@@ -193,7 +193,7 @@ Once the container is running:
 
 | Resource | URL |
 |---|---|
-| Health Check | http://localhost:8080/health |
+| Health Check | http://localhost:8080/healthcheck |
 | Fibonacci API | http://localhost:8080/fibonacci/5 |
 | Swagger UI | http://localhost:8080/docs/ |
 | OpenAPI Specification | http://localhost:8080/openapi.yaml |
@@ -211,7 +211,7 @@ The Docker image uses a multi-stage build, separating compilation from runtime. 
 **Request**
 
 ```http
-GET /health
+GET /healthcheck
 ```
 
 **Response — HTTP 200 OK**
@@ -242,6 +242,8 @@ GET /fibonacci/5
 
 **Request**
 
+* Number provided is too large
+
 ```http
 GET /fibonacci/1000001
 ```
@@ -250,7 +252,35 @@ GET /fibonacci/1000001
 
 ```json
 {
-  "error": "Number is too large"
+  "error": "Number is too large, acceptable range 0-1000000"
+}
+```
+
+* Negative number input
+
+```http
+GET /fibonacci/-5
+```
+
+**Response — HTTP 400 Bad Request**
+
+```json
+{
+  "error": "Invalid number, should not negative number"
+}
+```
+
+* Non-integer input
+
+```http
+GET /fibonacci/five
+```
+
+**Response — HTTP 400 Bad Request**
+
+```json
+{
+  "error": "Invalid number, should be a positive integer"
 }
 ```
 
@@ -280,7 +310,7 @@ http://localhost:8080/openapi.yaml
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/health` | Health check |
+| GET | `/healthcheck` | Health check |
 | GET | `/fibonacci/{number}` | Generate Fibonacci sequence |
 | GET | `/docs/` | Swagger UI documentation |
 | GET | `/openapi.yaml` | OpenAPI specification |
