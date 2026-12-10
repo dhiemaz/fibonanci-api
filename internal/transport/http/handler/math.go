@@ -35,7 +35,7 @@ func (h MathHandler) HandleFibonacci(w http.ResponseWriter, r *http.Request) {
 	number := r.PathValue("number")
 	numberInt, err := strconv.Atoi(number)
 	if err != nil {
-		h.log.Error("Invalid number provided.", slog.String("number", number))
+		h.log.Error("Invalid number, should be a positive integer.", slog.String("number", number))
 		w.WriteHeader(http.StatusBadRequest)
 		w.Write([]byte(`{"error": "Invalid number, should be a positive integer"}`))
 		return
