@@ -38,10 +38,10 @@ docker-build:
 
 # Run Docker container
 docker-run:
-	@echo "Running docker $(APP_NAME)..."
-	@docker run --rm \
+	docker run --rm \
 		--name $(APP_NAME) \
-		-p 8080:8080 \
+		--env-file .env \
+		-p 8080:8081 \
 		$(IMAGE_NAME):$(IMAGE_TAG)
 
 # Clean generated artifacts

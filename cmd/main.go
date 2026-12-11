@@ -2,6 +2,7 @@ package main
 
 import (
 	"errors"
+	"log"
 	"log/slog"
 	"net/http"
 	"os"
@@ -10,26 +11,26 @@ import (
 	"github.com/fibonanci-api/internal/server"
 	"github.com/fibonanci-api/internal/transport/http/handler"
 	"github.com/fibonanci-api/internal/transport/http/middleware"
+	"github.com/joho/godotenv"
 )
 
 func main() {
-	cfg := config.Config{
-		Server: config.ServerConfig{
-			Host: "0.0.0.0",
-			Port: 8080,
-		},
-
-		Logger: slog.New(slog.NewTextHandler(os.Stdout, &slog.HandlerOptions{
-			Level: slog.LevelInfo,
-		})),
+	if err := godotenv.Load(); err != nil {
+		slog.Warn("Failed to load .env.example file. Application will be sing default values")
 	}
 
+	cfg, err := config.Load()
+	if err != nil {
+		log.Fatalf("Failed to load config: %v", err)
+	}
+
+	logger := config.NewLogger(os.Stdout, cfg.LogLevel)
 	mux := http.NewServeMux()
-	handler.RegisterRoutes(mux, cfg.Logger)
-	httpHandler := middleware.LoggingMiddleware(cfg.Logger)(mux)
-	srv := server.New(cfg.Server.SetAddress(), httpHandler, cfg.Logger)
+	handler.RegisterRoutes(mux, logger)
+	httpHandler := middleware.LoggingMiddleware(logger)(mux)
+	srv := server.New(cfg.Server, httpHandler, logger)
 
 	if err := srv.Start(); err != nil && !errors.Is(err, http.ErrServerClosed) {
-		cfg.Logger.Error("Server failed to start", "error", err)
+		logger.Error("Server failed to start", "error", err)
 	}
 }
