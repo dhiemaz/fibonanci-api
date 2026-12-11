@@ -3,6 +3,8 @@ package server
 import (
 	"log/slog"
 	"net/http"
+
+	"github.com/fibonanci-api/internal/config"
 )
 
 type Server struct {
@@ -11,11 +13,13 @@ type Server struct {
 }
 
 // New server base on Config and run the server
-func New(address string, handler http.Handler, logger *slog.Logger) *Server {
+func New(serverConfig config.ServerConfig, handler http.Handler, logger *slog.Logger) *Server {
 	return &Server{
 		httpServer: &http.Server{
-			Addr:    address,
-			Handler: handler,
+			Addr:         serverConfig.Address,
+			Handler:      handler,
+			ReadTimeout:  serverConfig.HTTPReadTimeout,
+			WriteTimeout: serverConfig.HTTPWriteTimeout,
 		},
 		logger: logger,
 	}

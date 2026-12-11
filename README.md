@@ -54,6 +54,8 @@ fibonacci-api/
 │           └── middleware/
 │                └── logging.go
 ├── .dockerignore
+├── .gitignore
+├── .env.example
 ├── Dockerfile
 ├── Makefile
 ├── go.mod
@@ -87,6 +89,8 @@ make generate
 ```
 
 ### Run the Application
+
+Before running the application, ensure that the `.env.example` file is present in the root directory. If not, create a copy of `.env.example` and rename it to `.env.example`. If not present then application will use default values.
 
 Start the application using:
 
