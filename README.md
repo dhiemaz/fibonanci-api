@@ -92,6 +92,20 @@ make generate
 
 Before running the application, ensure that the `.env.example` file is present in the root directory. If not, create a copy of `.env.example` and rename it to `.env.example`. If not present then application will use default values.
 
+
+Env example (see .env.example): 
+
+```dotenv
+APP_ADDR=:8081
+
+# HTTP
+HTTP_READ_TIMEOUT=10s
+HTTP_WRITE_TIMEOUT=10s
+
+# Logging
+LOG_LEVEL=info
+```
+
 Start the application using:
 
 ```bash
